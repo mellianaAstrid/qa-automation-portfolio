@@ -1,0 +1,26 @@
+image: maven:3.9-eclipse-temurin-17
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+
+cache:
+  paths:
+    - .m2/repository
+
+stages:
+  - test
+
+api-and-settlement-tests:
+  stage: test
+  script:
+    - mvn -B test -Dcucumber.filter.tags="not @mobile"
+  artifacts:
+    when: always
+    expire_in: 1 week
+    paths:
+      - target/cucumber-report.html
+      - target/cucumber.json
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
