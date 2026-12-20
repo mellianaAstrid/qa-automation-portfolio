@@ -48,7 +48,6 @@ public class BookingSteps {
   }
 
   @Given("I create a booking for {string} {string} with total price {int}")
-  @When("I create a booking for {string} {string} with total price {int}")
   public void createBooking(String first, String last, int price) {
     payload = bookingBody(first, last, price);
     response = request().body(payload).post("/booking");
