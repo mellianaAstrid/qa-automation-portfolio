@@ -23,7 +23,7 @@ public class BookingSteps {
   private Map<String, Object> payload;
 
   private RequestSpecification request() {
-    return given().baseUri(BASE).contentType(ContentType.JSON).accept(ContentType.JSON);
+    return given().baseUri(BASE).contentType(ContentType.JSON).accept("application/json");
   }
 
   private Map<String, Object> bookingBody(String first, String last, int price) {
